@@ -100,3 +100,51 @@ sns.heatmap(
 plt.title("Correlation Heatmap")
 
 plt.show()
+
+
+
+
+plt.figure(figsize=(7, 5))
+
+sns.boxplot(
+    data=data,
+    x="Outcome",
+    y="Age"
+)
+
+plt.title("Age Distribution by Diabetes Outcome")
+plt.xlabel("Diabetes (0 = No, 1 = Yes)")
+plt.ylabel("Age")
+
+plt.show()
+
+
+
+# Replace invalid zeros with NaN
+
+cols = ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI"]
+
+data[cols] = data[cols].replace(0, float("nan"))
+
+print("\nMissing values after replacing zeros:")
+print(data.isnull().sum())
+
+# Fill missing values using median
+
+for col in cols:
+    data[col] = data[col].fillna(data[col].median())
+
+print("\nMissing values after cleaning:")
+print(data.isnull().sum())
+
+print("\nCleaned dataset shape:")
+print(data.shape)
+
+print("\nMissing values:")
+print(data.isnull().sum())
+
+print("\nDuplicate rows:")
+print(data.duplicated().sum())
+
+print("\nUpdated statistics:")
+print(data.describe())
